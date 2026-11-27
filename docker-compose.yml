@@ -1,0 +1,16 @@
+services:
+  bdd_MDD:
+    container_name: bdd-mdd
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bddmdd
+      POSTGRES_PASSWORD: bddmdd1234
+      POSTGRES_DB: mdd_db
+    ports:
+      - "5467:5432"
+    volumes:
+      - mdd_data:/var/lib/postgresql
+
+volumes:
+  mdd_data:

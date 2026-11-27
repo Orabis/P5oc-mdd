@@ -43,3 +43,4 @@ prisma/migrations/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.idea

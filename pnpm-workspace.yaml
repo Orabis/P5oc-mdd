@@ -1,0 +1,9 @@
+allowBuilds:
+  '@prisma/client': set this to true or false
+  '@prisma/engines': true
+  esbuild: true
+  msw: set this to true or false
+  prisma: true
+  sharp: set this to true or false
+minimumReleaseAgeExclude:
+  - lucide-react@1.82.0
