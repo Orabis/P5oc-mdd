@@ -9,13 +9,29 @@ datasource db {
   provider = "postgresql"
 }
 
-// TODO: Define your data models here
-// Example:
-// model User {
-//   id        Int      @id @default(autoincrement())
-//   email     String   @unique
-//   username  String   @unique
-//   password  String
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-// }
+model User {
+  id               Int      @id @default(autoincrement())
+  email            String   @unique
+  username         String   @unique
+  password         String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  posts            Post[]
+  subscribedTopics Topic[]
+}
+
+model Post {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String
+  topics      Topic[]
+  authorId    Int
+  author      User    @relation(fields: [authorId], references: [id])
+}
+
+model Topic {
+  id              Int    @id @default(autoincrement())
+  label           String @unique
+  posts           Post[]
+  subscribedUsers User[]
+}
