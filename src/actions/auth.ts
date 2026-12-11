@@ -4,7 +4,7 @@ import {SignupFormSchema, FormState, SignInFormSchema} from '@/lib/definitions/a
 import {z} from "zod";
 import { db } from "@/lib/db"
 import bcrypt from 'bcrypt';
-import {createSession} from "@/lib/session";
+import {createSession, deleteSession} from "@/lib/session";
 import {redirect} from "next/navigation";
 import { or } from "@prisma/orm-postgres/orm-client";
 
@@ -63,4 +63,9 @@ export async function login(state: FormState, formData: FormData) {
     await createSession(user.id)
     redirect("/")
 
+}
+
+export async function logout(){
+    await deleteSession()
+    redirect('/auth')
 }
