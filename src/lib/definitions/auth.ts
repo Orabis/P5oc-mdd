@@ -1,7 +1,7 @@
 import {z} from "zod";
 
 export const SignupFormSchema = z.object({
-    name: z
+    username: z
         .string()
         .min(2, { error: 'Name must be at least 2 characters long.' })
         .trim(),
@@ -17,10 +17,15 @@ export const SignupFormSchema = z.object({
         .trim(),
 })
 
+export const SignInFormSchema = z.object({
+    identifier: z.string().trim().min(1, { error: 'Email or username required' }),
+    password: z.string().trim().min(1, { error: 'Password required' }),
+})
+
 export type FormState =
     | {
     errors?: {
-        name?: string[]
+        username?: string[]
         email?: string[]
         password?: string[]
     }

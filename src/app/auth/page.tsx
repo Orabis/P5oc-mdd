@@ -19,13 +19,16 @@ export default function Login() {
             </h1>
 
             <form action={ action }>
-                <label htmlFor="name">name</label>
-                <input type="text" id="name" name="name" placeholder="name" />
+                <label htmlFor="name">username</label>
+                <input type="text" id="username" name="username" placeholder="username" />
+                {state?.errors?.username && <p>{state.errors.username}</p>}
                 <label htmlFor="email">email</label>
                 <input type="text" id="email" name="email" placeholder="email" />
+                {state?.errors?.email && <p>{state.errors.email}</p>}
                 <label htmlFor="password">password</label>
                 <input id="password" type="password" name="password" placeholder="password" />
-                <button type="submit">Sign Up</button>
+                {state?.errors?.password && <p>{state.errors.password}</p>}
+                <button type="submit" disabled={pending}>Sign Up</button>
             </form>
         </div>
     </div>)
