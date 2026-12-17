@@ -1,6 +1,6 @@
 'use server'
 
-import {SignupFormSchema, FormState, SignInFormSchema} from '@/lib/definitions/auth'
+import {SignupFormSchema, AuthFormState, SignInFormSchema} from '@/lib/definitions/auth'
 import {z} from "zod";
 import { db } from "@/lib/db"
 import bcrypt from 'bcrypt';
@@ -9,7 +9,7 @@ import {redirect} from "next/navigation";
 import { or } from "@prisma/orm-postgres/orm-client";
 
 
-export async function signup(state: FormState, formData: FormData) {
+export async function signup(_state: AuthFormState, formData: FormData) {
     const validatedFields = SignupFormSchema.safeParse({
         username: formData.get('username'),
         email: formData.get('email'),
@@ -21,6 +21,15 @@ export async function signup(state: FormState, formData: FormData) {
         }
     }
     const { username, email, password } = validatedFields.data
+
+    if (db.orm.public.User.where({
+        email: email,
+    })) {
+        return {
+            message: "Email already exists",
+        }
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10)
 
     const user = await db.orm.public.User.create({
@@ -37,7 +46,7 @@ export async function signup(state: FormState, formData: FormData) {
     redirect('/')
 
 }
-export async function login(state: FormState, formData: FormData) {
+export async function login(_state: AuthFormState, formData: FormData) {
     const validatedFields = SignInFormSchema.safeParse({
         identifier: formData.get('identifier'),
         password: formData.get('password'),

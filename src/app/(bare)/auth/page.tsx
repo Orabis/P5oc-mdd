@@ -1,12 +1,12 @@
 'use client'
 
 import Image from "next/image";
-import logo from "../../../public/logo.png"
+import logo from "../../../../public/logo.png"
 import Link from "next/link";
 import styles from "./page.module.css"
 export default function Login() {
     return (
-        <main className={styles.authentication}>
+        <div className={styles.authentication}>
             <hgroup>
                 <h1><Image src={ logo } loading="eager" width={240} alt="" /></h1>
                 <p>Monde des devs</p>
@@ -15,7 +15,7 @@ export default function Login() {
                 <Link href="/auth/register">S&#39;inscrire</Link>
                 <Link href="/auth/login">Se connecter</Link>
             </div>
-        </main>
+        </div>
 
     )
 }
