@@ -1,6 +1,6 @@
 'use client'
 
-import { signup } from '@/actions/auth'
+import { signup } from '@/features/auth/actions'
 import { useActionState } from "react";
 import styles from "../form.module.css";
 import BackLink from "@/components/BackLink/BackLink";

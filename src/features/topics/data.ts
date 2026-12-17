@@ -1,6 +1,4 @@
-'use server'
-
-import { db } from "@/lib/db"
+import 'server-only'
+import {db} from "@/lib/db"
 
 export const getTopics = async () => db.orm.public.Topic.all()
-

@@ -1,8 +1,8 @@
 'use client'
 
 import {useActionState} from "react";
-import {createPost} from "@/actions/post";
-import type { getTopics } from "@/actions/topics";
+import {createPost} from "@/features/posts/actions";
+import type { getTopics } from "@/features/topics/data";
 
 type Props = {
     topics: Awaited<ReturnType<typeof getTopics>>

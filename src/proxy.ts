@@ -1,4 +1,4 @@
-import {decrypt} from "@/lib/session";
+import {decrypt} from "@/features/auth/session";
 import {NextRequest, NextResponse} from "next/server";
 
 const protectedRoutes = ["/posts", "/topics", "/profile"]

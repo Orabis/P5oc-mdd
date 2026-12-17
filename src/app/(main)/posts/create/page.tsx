@@ -1,6 +1,6 @@
 import BackLink from "@/components/BackLink/BackLink";
 import styles from "./page.module.css"
-import { getTopics } from "@/actions/topics";
+import { getTopics } from "@/features/topics/data";
 import CreatePostForm from "./CreatePostForm";
 
 

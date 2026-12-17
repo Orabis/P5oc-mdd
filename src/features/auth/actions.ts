@@ -1,13 +1,12 @@
 'use server'
 
-import {SignupFormSchema, AuthFormState, SignInFormSchema} from '@/lib/definitions/auth'
+import {SignupFormSchema, AuthFormState, SignInFormSchema} from '@/features/auth/definitions'
 import {z} from "zod";
 import { db } from "@/lib/db"
 import bcrypt from 'bcrypt';
-import {createSession, deleteSession} from "@/lib/session";
+import {createSession, deleteSession} from "@/features/auth/session";
 import {redirect} from "next/navigation";
 import { or } from "@prisma/orm-postgres/orm-client";
-
 
 export async function signup(_state: AuthFormState, formData: FormData) {
     const validatedFields = SignupFormSchema.safeParse({
@@ -22,11 +21,15 @@ export async function signup(_state: AuthFormState, formData: FormData) {
     }
     const { username, email, password } = validatedFields.data
 
-    if (db.orm.public.User.where({
-        email: email,
-    })) {
+    const existingUser = await db.orm.public.User.where((u) =>
+        or(
+            u.email.eq(email),
+            u.username.eq(username)
+        )
+    ).first()
+    if (existingUser) {
         return {
-            message: "Email already exists",
+            message: "Email or username already taken"
         }
     }
 
